@@ -1,6 +1,25 @@
 # Heroku Buildpack: R
 
-[![CI](https://github.com/virtualstaticvoid/heroku-buildpack-r-build2/actions/workflows/main.yml/badge.svg)](https://github.com/virtualstaticvoid/heroku-buildpack-r-build2/actions/workflows/main.yml)
+> [!WARNING]
+> **This buildpack is discontinued and is no longer maintained.**
+>
+> Following the [changes to Heroku][heroku-update] announced by Salesforce in February 2026, it is no longer
+> feasible to maintain this buildpack. Heroku has also introduced [Cloud Native Buildpacks][cnb], which
+> this "classic" buildpack doesn't support.
+>
+> Please use [heroku-docker-r][heroku-docker-r] instead. It is based on Docker, uses the Heroku
+> [container stack][container-stack], and is mostly compatible with this buildpack:
+>
+> * Your existing `init.R`, `Aptfile`, `packrat` and `renv` files are still supported.
+> * System libraries and other languages can be installed using a `Dockerfile`, giving you more control
+>   over the environment.
+> * You don't need Docker installed on your machine for the most common use cases.
+>
+> Applications which use multiple buildpacks or a `Procfile` will need some changes. Like this buildpack,
+> the container stack is only available for [Cedar-generation][generations] applications, not Fir.
+>
+> See the [migration guide][migrating] to move an existing application, and the [examples][docker-examples]
+> for templates to start from.
 
 This is a [Heroku Buildpack][buildpacks] for applications which use [R][rproject] for
 statistical computing and [CRAN][cran] for R packages.
@@ -384,15 +403,20 @@ MIT License. Copyright (c) 2020 Chris Stefano. See [LICENSE](LICENSE) for detail
 [build2]: https://github.com/virtualstaticvoid/heroku-buildpack-r-build2
 [buildpacks]: https://devcenter.heroku.com/articles/buildpacks
 [cloud-r-project]: https://cloud.r-project.org/bin/linux/ubuntu/
+[cnb]: https://devcenter.heroku.com/articles/classic-vs-cloud-native-buildpacks
 [container-stack]: https://devcenter.heroku.com/categories/deploying-with-docker
 [cran]: https://cran.r-project.org
+[docker-examples]: https://github.com/virtualstaticvoid/heroku-docker-r-examples
 [fakechroot]: https://github.com/dex4er/fakechroot/wiki
 [filepath]: https://www.rdocumentation.org/packages/base/versions/3.6.0/topics/file.path
+[generations]: https://devcenter.heroku.com/articles/generations
 [getwd]: https://www.rdocumentation.org/packages/base/versions/3.6.0/topics/getwd
 [heroku-docker-r]: https://github.com/virtualstaticvoid/heroku-docker-r
 [heroku-repo]: https://github.com/heroku/heroku-repo
+[heroku-update]: https://www.heroku.com/blog/an-update-on-heroku/
 [herokupkgs]: https://devcenter.heroku.com/articles/stack-packages
 [herokuyml]: https://devcenter.heroku.com/articles/build-docker-images-heroku-yml#run-defining-the-processes-to-run
+[migrating]: https://github.com/virtualstaticvoid/heroku-docker-r/blob/main/MIGRATING.md
 [mirrors]: https://cran.r-project.org/mirmon_report.html
 [packrat]: https://rstudio.github.io/packrat
 [plumber-app]: https://github.com/virtualstaticvoid/heroku-plumber-app
